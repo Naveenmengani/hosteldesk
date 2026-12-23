@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 88">
+<defs>
+ <pattern id="windows" width="16" height="15" patternUnits="userSpaceOnUse"><rect x="3" y="3" width="8" height="9" rx="1.5" fill="#8973dd"/><path d="M7 3v9M3 7h8" stroke="#b2a4fa" stroke-width=".9"/></pattern>
+ <path id="tree" d="M0 0v-13" stroke="#7257cb" stroke-width="2.3"/>
+</defs>
+<circle cx="134" cy="37" r="34" fill="#e3defe"/><circle cx="53" cy="26" r="8" fill="#ffcd8d"/>
+<path d="M13 75q38-29 76-4 25-13 60-7 25-6 42 11" fill="#d6cffb"/>
+<path d="M39 75V39l43-8v44M110 75V35l51 9v31" fill="#d0c5ff"/>
+<path d="M44 75V44h31v31m47 0V45h34v30" fill="url(#windows)"/>
+<path d="M73 75V23h49v52" fill="#b4a4fa"/><path d="M73 75V26h49v49" fill="url(#windows)"/>
+<path d="M120 75V23l10 6v46" fill="#8f79e3"/><path d="M69 24V19h52l12 7v4l-13-6" fill="#7d67d9"/>
+<path d="M91 75V60h15v15" fill="#6448bd"/><path d="M99 62v13" stroke="#d2c7ff"/>
+<ellipse cx="35" cy="56" rx="9" ry="15" fill="#8e79db"/><use href="#tree" x="35" y="75"/>
+<ellipse cx="162" cy="52" rx="10" ry="17" fill="#8773cf"/><use href="#tree" x="162" y="75"/>
+<ellipse cx="174" cy="61" rx="7" ry="9" fill="#ad9dec"/><use href="#tree" x="174" y="75"/>
+<path d="M16 76h171M65 82h55" stroke="#a999eb" stroke-width="2" stroke-linecap="round"/>
+<path d="M146 19q4-4 7 1 3-4 7-2M26 31q3-3 5 0 3-3 5-1" stroke="#9179d5" fill="none" stroke-width="1.5" stroke-linecap="round"/>
+</svg>

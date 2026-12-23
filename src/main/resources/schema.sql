@@ -1,0 +1,32 @@
+CREATE TABLE IF NOT EXISTS workspace (
+  id INT PRIMARY KEY, revision BIGINT NOT NULL
+);
+INSERT INTO workspace SELECT 1, 0 WHERE NOT EXISTS (SELECT 1 FROM workspace WHERE id=1);
+CREATE TABLE IF NOT EXISTS rooms (
+  room_no INT PRIMARY KEY, capacity INT NOT NULL CHECK (capacity BETWEEN 1 AND 6),
+  blocked BOOLEAN NOT NULL DEFAULT FALSE
+);
+CREATE TABLE IF NOT EXISTS residents (
+  id BIGINT PRIMARY KEY, full_name VARCHAR(80) NOT NULL, phone VARCHAR(10) NOT NULL,
+  room_no INT REFERENCES rooms(room_no) NOT NULL, bed INT NOT NULL,
+  rate INT NOT NULL CHECK (rate > 0), joined DATE NOT NULL, departed DATE,
+  active_slot VARCHAR(16) UNIQUE, active_phone VARCHAR(10) UNIQUE
+);
+CREATE TABLE IF NOT EXISTS payments (
+  id BIGINT PRIMARY KEY, resident BIGINT NOT NULL REFERENCES residents(id),
+  amount INT NOT NULL CHECK (amount > 0), method VARCHAR(16) NOT NULL,
+  paid DATE NOT NULL, room_no INT NOT NULL REFERENCES rooms(room_no)
+);
+CREATE TABLE IF NOT EXISTS tickets (
+  id BIGINT PRIMARY KEY, room_no INT NOT NULL REFERENCES rooms(room_no),
+  title VARCHAR(140) NOT NULL, priority VARCHAR(10) NOT NULL,
+  status VARCHAR(20) NOT NULL, created DATE NOT NULL
+);
+CREATE TABLE IF NOT EXISTS absences (
+  id BIGINT PRIMARY KEY, resident BIGINT NOT NULL REFERENCES residents(id),
+  starts DATE NOT NULL, ends DATE NOT NULL, reason VARCHAR(120) NOT NULL,
+  status VARCHAR(16) NOT NULL, CHECK (ends >= starts)
+);
+CREATE TABLE IF NOT EXISTS events (
+  id BIGINT PRIMARY KEY, note VARCHAR(240) NOT NULL, created DATE NOT NULL
+);
